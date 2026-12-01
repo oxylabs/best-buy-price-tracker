@@ -12,7 +12,7 @@
 
 Here, you'll find the process of building a scalable price tracker for Best Buy, one of the largest e-commerce websites for electronics.
 
-The tutorial uses Python and Oxylabs’ [Best Buy API](https://oxylabs.io/products/scraper-api/ecommerce/bestbuy?utm_source=github&utm_medium=referral&utm_content=best-buy-price-tracker&groupid=877) (a part of Web Scraper API). You can get a **1-week free trial** by registering on the [dashboard](https://dashboard.oxylabs.io/).
+The tutorial uses Python and Oxylabs’ [Best Buy API](https://oxylabs.io/products/scraper-api/ecommerce/bestbuy?utm_source=github&utm_medium=referral&utm_content=best-buy-price-tracker&groupid=877) (a part of Web Scraper API). To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
 
 For visualizations and in-depth explanations, see our [blog post](https://oxylabs.io/blog/best-buy-price-tracker?utm_source=github&utm_medium=referral&utm_content=best-buy-price-tracker&groupid=877). 
 
