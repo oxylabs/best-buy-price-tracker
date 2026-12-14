@@ -12,9 +12,32 @@
 
 Here, you'll find the process of building a scalable price tracker for Best Buy, one of the largest e-commerce websites for electronics.
 
-The tutorial uses Python and Oxylabs’ [Best Buy API](https://oxylabs.io/products/scraper-api/ecommerce/bestbuy?utm_source=github&utm_medium=referral&utm_content=best-buy-price-tracker&groupid=877) (a part of Web Scraper API). To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+> **About this guide:** Web Scraper API is currently available to existing customers only — the documentation now lists it as *Web Scraper API (Classic)*. It is kept for customers who already use Web Scraper API. If you are new to Oxylabs, use [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=best-buy-price-tracker&groupid=877) and the [Web API documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=best-buy-price-tracker&groupid=877) instead.
+
+
+The tutorial uses Python and Oxylabs’ [Best Buy Scraper](https://oxylabs.io/products/web-api/scrape/ecommerce/bestbuy?utm_source=github&utm_medium=referral&utm_content=best-buy-price-tracker&groupid=877). To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
 
 For visualizations and in-depth explanations, see our [blog post](https://oxylabs.io/blog/best-buy-price-tracker?utm_source=github&utm_medium=referral&utm_content=best-buy-price-tracker&groupid=877). 
+
+- [What does a Best Buy price tracker do?](#what-does-a-best-buy-price-tracker-do)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
+## What does a Best Buy price tracker do?
+
+A price tracker turns a one-off price check into a record. It requests the product pages you care
+about on a schedule, stores the price returned by each run, and compares the newest reading with
+the last one — so you can see a drop rather than only a number.
+
+The hard part is not the comparison, it is getting a reliable price reading every time. Retail
+pages are heavily dynamic, prices vary by location, and a tracker that silently fails for a week
+leaves a gap exactly where the interesting movement was. This tutorial uses the Oxylabs
+[Best Buy Scraper](https://oxylabs.io/products/web-api/scrape/ecommerce/bestbuy?utm_source=github&utm_medium=referral&utm_content=best-buy-price-tracker&groupid=877) for the
+collection step, so each run returns a structured record, and spends its effort on the tracking
+logic: storing history, plotting it, and raising an alert when a price falls.
 
 ## 1. Installing prerequisite libraries
 
@@ -360,6 +383,58 @@ if __name__ == "__main__":
 
 ## Wrapping up
 
-For all of the API parameters, see our [documentation](https://developers.oxylabs.io/api-targets/e-commerce/bestbuy?utm_source=github&utm_medium=referral&utm_content=best-buy-price-tracker&groupid=877).
+For all of the API parameters, see our [documentation](https://developers.oxylabs.io/products/web-scraper-api/targets/e-commerce/best-buy?utm_source=github&utm_medium=referral&utm_content=best-buy-price-tracker&groupid=877).
 
-If you need assistance, don't hesitate to contact us at support@oxylabs.io.
+## Practical use cases
+
+| Use case | What you collect |
+| --- | --- |
+| Product titles | The name of every tracked item, as listed on the product page |
+| Current prices | The price at the moment of each run, per product |
+| Price history | Every reading appended to a file, so changes can be compared over time |
+| Price drops | The difference between the latest reading and the previous one |
+| Charts | Price history plotted so a trend is visible at a glance |
+| Alerts | A notification raised when a tracked product falls below your threshold |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=best-buy-price-tracker&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+## FAQ
+
+### How often should the tracker run?
+
+Once or twice a day covers most retail price movement. Schedule it with `cron` or a task scheduler rather than leaving a script running — a scheduled job that fails is easy to notice, a stalled loop is not.
+
+### Where is the price history stored?
+
+In a local file written after each run, which the next run reads back in. That keeps the tutorial self-contained; for anything long-lived, a small database is a better home and the surrounding code does not change.
+
+### Can I track products other than Best Buy?
+
+Yes. The tracking, plotting and alerting code is target-agnostic — only the collection step changes. See [walmart-price-tracker](https://github.com/oxylabs/walmart-price-tracker) for the same build against a different retailer.
+
+### Do I need to parse the HTML myself?
+
+No. The API returns a structured record for supported targets, so the response already contains the title, price and availability as fields. That is what keeps the tracker working when the page layout changes.
+
+### How do the price alerts reach me?
+
+The tutorial's alert step compares the newest price against the stored one and triggers when the drop exceeds your threshold. Email is the example used here; the same hook can post to any service that accepts an HTTP request.
+
+## Learn more
+
+- [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=best-buy-price-tracker&groupid=877) — managed fetching, rendering and parsing, and its [documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=best-buy-price-tracker&groupid=877)
+- [Best Buy price tracker](https://oxylabs.io/blog/best-buy-price-tracker?utm_source=github&utm_medium=referral&utm_content=best-buy-price-tracker&groupid=877) — the full write-up, with visualisations
+- [Walmart price tracker](https://github.com/oxylabs/walmart-price-tracker) — the same project against another retailer
+- [Web Scraper API documentation](https://developers.oxylabs.io/products/web-scraper-api?utm_source=github&utm_medium=referral&utm_content=best-buy-price-tracker&groupid=877)
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=best-buy-price-tracker&groupid=877)
+- [Web scraping tutorials](https://github.com/oxylabs/web-scraping-tutorials) — the full index of Oxylabs tutorial repositories
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=best-buy-price-tracker&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
